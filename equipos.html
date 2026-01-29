@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CESCAND | Equipos de Inspección</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --primary:#1e88e5;
+  --primary-dark:#1565c0;
+  --accent:#ff9800;
+  --text:#111;
+  --text-light:#757575;
+  --border:#e0e0e0;
+  --bg:#fff;
+  --bg-light:#fafafa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;transition:all 0.3s ease}
+
+/* Navigation */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.02)}
+.logo-container{display:flex;align-items:center;cursor:pointer}
+.logo-img{height:48px;width:auto}
+nav ul{display:flex;gap:32px;list-style:none;align-items:center}
+nav a{font-weight:500;font-size:15px;letter-spacing:0.3px;color:var(--text)}
+nav a:hover{color:var(--primary)}
+
+/* Page Header */
+.page-header{text-align:center;padding:100px 40px 60px;background:linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);color:#fff}
+.page-header h1{font-size:3.5rem;font-weight:800;margin-bottom:20px;letter-spacing:-1px}
+.page-header p{font-size:1.2rem;opacity:0.95;max-width:700px;margin:0 auto}
+
+/* Equipment Grid */
+.equipment-container{padding:100px 40px;max-width:1400px;margin:0 auto}
+.equipment-intro{text-align:center;margin-bottom:60px}
+.equipment-intro h2{font-size:2.5rem;font-weight:800;margin-bottom:20px;letter-spacing:-0.5px}
+.equipment-intro p{font-size:1.1rem;color:var(--text-light);max-width:800px;margin:0 auto;line-height:1.8}
+
+.equipment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:50px}
+.equipment-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.4s ease}
+.equipment-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,0,0,0.15);border-color:var(--primary)}
+.equipment-image-wrapper{overflow:hidden;background:var(--bg-light)}
+.equipment-image{width:100%;height:350px;object-fit:cover;transition:transform 0.6s ease}
+.equipment-card:hover .equipment-image{transform:scale(1.08)}
+.equipment-info{padding:36px}
+.equipment-badge{display:inline-block;background:var(--accent);color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:16px;text-transform:uppercase}
+.equipment-title{font-size:1.6rem;font-weight:700;margin-bottom:16px;letter-spacing:-0.3px}
+.equipment-description{color:var(--text-light);line-height:1.8;margin-bottom:24px;font-size:15px}
+.equipment-specs{margin:24px 0;padding:24px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.equipment-specs ul{list-style:none;padding:0}
+.equipment-specs li{padding:10px 0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:10px}
+.equipment-specs li:before{content:"✓";color:var(--primary);font-weight:bold;font-size:14px}
+.equipment-cta{display:inline-block;padding:14px 32px;background:var(--primary);color:#fff;border-radius:30px;font-weight:600;font-size:15px;letter-spacing:0.3px;transition:all 0.3s;text-align:center;width:100%}
+.equipment-cta:hover{background:var(--primary-dark);transform:translateY(-2px)}
+
+/* TSA Info Section */
+.tsa-info{padding:100px 40px;background:var(--bg-light);text-align:center}
+.tsa-info img{max-width:900px;width:100%;height:auto;margin:0 auto 40px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.1)}
+.tsa-info h2{font-size:2.5rem;font-weight:800;margin-bottom:24px;letter-spacing:-0.5px}
+.tsa-info p{font-size:1.1rem;color:var(--text-light);max-width:900px;margin:0 auto 20px;line-height:1.9}
+
+/* Footer */
+footer{padding:60px 40px;border-top:1px solid var(--border);text-align:center;background:#fff}
+.footer-logo{height:60px;margin-bottom:24px}
+footer p{margin:8px 0;color:var(--text-light);font-size:14px;line-height:1.8}
+footer strong{color:var(--text);font-weight:600}
+.footer-contact{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-light);font-size:13px}
+
+@media(max-width:968px){
+  nav{padding:16px 24px}
+  .page-header h1{font-size:2.5rem}
+  .equipment-grid{grid-template-columns:1fr}
+}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo-container" onclick="window.location.href='index.html'">
+    <img src="logo.png" alt="CESCAND" class="logo-img" />
+  </div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="soluciones.html">Soluciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="page-header">
+  <h1>Equipos de Inspección por Rayos X</h1>
+  <p>Tecnología Astrophysics y Eastimage certificada TSA para inspección de carga y equipaje</p>
+</section>
+
+<div class="equipment-container">
+  <div class="equipment-intro">
+    <h2>Sistemas de Inspección Certificados</h2>
+    <p>Ofrecemos una línea completa de equipos de rayos X certificados por la TSA en la Lista de Tecnología de Detección de Carga Aérea (ACSTL). Soluciones adaptadas para todo tipo de aplicaciones de seguridad.</p>
+  </div>
+
+  <div class="equipment-grid">
+    
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="Maquina_XIS_1818DV.jpg" alt="XIS 1818DV" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Carga Aérea</div>
+        <h3 class="equipment-title">XIS 1818DV</h3>
+        <p class="equipment-description">Sistema de inspección de carga con tecnología de doble vista (DV) y alta capacidad de penetración, ideal para inspección de pallets completos y carga consolidada.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Túnel: 180 x 180 cm</li>
+            <li>Tecnología Dual View</li>
+            <li>Certificación TSA</li>
+            <li>Alta penetración de acero</li>
+            <li>Sistema de detección automática</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="Maquina_1.jpg" alt="Sistema de Pallets" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Pallets</div>
+        <h3 class="equipment-title">Scanner RX de Pallets</h3>
+        <p class="equipment-description">Sistema robusto diseñado específicamente para la inspección de pallets y carga de gran volumen en operaciones aeroportuarias y de logística.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Túneles desde 58.4cm x 78.3cm</li>
+            <li>Hasta 180.3cm x 190cm</li>
+            <li>Vista dual disponible</li>
+            <li>14 productos certificados TSA</li>
+            <li>Alta velocidad de escaneo</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="xis_1517dv_200kv.jpg" alt="XIS 1517DV" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Equipaje Grande</div>
+        <h3 class="equipment-title">XIS 1517DV</h3>
+        <p class="equipment-description">Equipo de inspección de equipaje documentado y bultos de gran tamaño con tecnología de doble vista para máxima precisión en detección.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Túnel: 150 x 170 cm</li>
+            <li>Dual View Technology</li>
+            <li>Resolución superior</li>
+            <li>Detección de amenazas automática</li>
+            <li>Interfaz intuitiva</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="Maquina_3.jpg" alt="Líneas de Recibo" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Líneas Completas</div>
+        <h3 class="equipment-title">Sistemas de Líneas de Recibo</h3>
+        <p class="equipment-description">Soluciones completas de inspección para líneas de recibo con múltiples estaciones de trabajo y alta capacidad operativa.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Configuración personalizada</li>
+            <li>Múltiples estaciones</li>
+            <li>Integración con sistemas existentes</li>
+            <li>Alto throughput</li>
+            <li>Mantenimiento simplificado</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="Maquina_4.jpg" alt="Scanner Compacto" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Equipaje de Mano</div>
+        <h3 class="equipment-title">Scanner Compacto 5030</h3>
+        <p class="equipment-description">Equipo compacto ideal para checkpoints de seguridad, inspección de equipaje de mano y paquetería en aeropuertos y edificios.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Túnel: 50 x 30 cm</li>
+            <li>Penetración de acero: 32mm</li>
+            <li>Resolución 40 AWG</li>
+            <li>Tecnología de doble energía</li>
+            <li>Bajo consumo energético</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image-wrapper">
+        <img src="Maquina_5.jpg" alt="Sistema Avanzado" class="equipment-image" />
+      </div>
+      <div class="equipment-info">
+        <div class="equipment-badge">Alta Tecnología</div>
+        <h3 class="equipment-title">Sistema de Inspección Avanzada</h3>
+        <p class="equipment-description">Tecnología de última generación con inteligencia artificial para detección automática de amenazas y análisis en tiempo real.</p>
+        <div class="equipment-specs">
+          <ul>
+            <li>Detección con IA</li>
+            <li>Multi-vista</li>
+            <li>Reconocimiento automático</li>
+            <li>Reducción de falsos positivos</li>
+            <li>Interfaz táctil moderna</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="equipment-cta">Solicitar Información</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section class="tsa-info">
+  <img src="TSA.jpg" alt="Certificación TSA" />
+  <h2>Certificación TSA</h2>
+  <p>Todos nuestros equipos Astrophysics cuentan con certificación de la TSA (Transportation Security Administration) en la Lista de Tecnología de Detección de Carga Aérea (ACSTL).</p>
+  <p><strong>18 productos certificados</strong> que cumplen con los más altos estándares internacionales de seguridad y detección.</p>
+</section>
+
+<footer id="contacto">
+  <img src="logo.png" alt="CESCAND" class="footer-logo" />
+  <p><strong>CESCAND</strong> - Control y Escaneo de Seguridad</p>
+  <p>Representantes Oficiales de Astrophysics Inc / Eastimage</p>
+  <p>Bogotá D.C., Colombia</p>
+  <p>contacto@cescand.com · +57 (1) 800 000 0000</p>
+  <p class="footer-contact">© 2026 CESCAND. Todos los derechos reservados.</p>
+</footer>
+</body>
+</html>

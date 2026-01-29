@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CESCAND | Representantes Astrophysics Inc / Eastimage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --primary:#1e88e5;
+  --primary-dark:#1565c0;
+  --accent:#ff9800;
+  --text:#111;
+  --text-light:#757575;
+  --border:#e0e0e0;
+  --bg:#fff;
+  --bg-light:#fafafa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;transition:all 0.3s ease}
+
+/* Navigation */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,0.02)}
+.logo-container{display:flex;align-items:center;cursor:pointer}
+.logo-img{height:48px;width:auto}
+nav ul{display:flex;gap:32px;list-style:none;align-items:center}
+nav a{font-weight:500;font-size:15px;letter-spacing:0.3px;color:var(--text)}
+nav a:hover{color:var(--primary)}
+
+/* Hero Section */
+.hero{min-height:90vh;background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Oficina.jpg') center/cover;display:flex;align-items:center;justify-content:center;padding:80px 40px;color:#fff;text-align:center}
+.hero-content{max-width:900px}
+.hero h1{font-size:4rem;font-weight:800;margin-bottom:24px;line-height:1.1;letter-spacing:-1px}
+.hero-subtitle{font-size:1.5rem;margin-bottom:16px;font-weight:600;color:#ff9800}
+.hero p{font-size:1.2rem;margin-bottom:40px;color:rgba(255,255,255,0.95);font-weight:400;line-height:1.8}
+.btn{display:inline-block;padding:14px 36px;border-radius:30px;font-weight:600;font-size:15px;transition:all 0.3s ease;cursor:pointer;letter-spacing:0.3px}
+.btn-primary{background:var(--primary);color:#fff;margin-right:12px}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,136,229,0.3)}
+.btn-outline{background:transparent;border:2px solid #fff;color:#fff}
+.btn-outline:hover{background:#fff;color:var(--text)}
+
+/* Brands Section */
+.brands{padding:80px 40px;background:var(--bg-light);text-align:center}
+.brands h2{font-size:2.75rem;font-weight:800;margin-bottom:20px;letter-spacing:-0.5px}
+.brands-subtitle{font-size:1.15rem;color:var(--text-light);margin-bottom:50px}
+.brand-logo{max-width:400px;margin:0 auto;padding:40px;background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.brand-logo img{width:100%;height:auto}
+
+/* TSA Certification */
+.tsa-section{padding:100px 40px;background:#fff}
+.tsa-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.tsa-image{width:100%;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.tsa-text h2{font-size:2.5rem;font-weight:800;margin-bottom:24px;letter-spacing:-0.5px}
+.tsa-text p{font-size:1.1rem;color:var(--text-light);line-height:1.9;margin-bottom:20px}
+.tsa-badge{display:inline-block;background:var(--primary);color:#fff;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+
+/* Clients Section */
+.clients{padding:100px 40px;background:var(--bg-light)}
+.clients h2{font-size:2.75rem;font-weight:800;margin-bottom:24px;text-align:center;letter-spacing:-0.5px}
+.clients-subtitle{font-size:1.15rem;color:var(--text-light);text-align:center;margin-bottom:60px;max-width:700px;margin-left:auto;margin-right:auto}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:1300px;margin:0 auto}
+.client-card{background:#fff;padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;border:1px solid var(--border);transition:all 0.3s ease;text-align:center;position:relative}
+.client-card:hover{transform:translateY(-5px);box-shadow:0 8px 24px rgba(0,0,0,0.1);border-color:var(--primary)}
+.client-logo-wrapper{width:100%;height:60px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.client-logo{max-width:120px;max-height:50px;width:auto;height:auto;object-fit:contain}
+.client-placeholder{width:50px;height:50px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem}
+.client-name{font-size:0.95rem;font-weight:700;color:var(--text);letter-spacing:-0.2px;line-height:1.3}
+
+/* Benefits Section */
+.benefits{padding:100px 40px;background:#fff}
+.benefits-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.benefits-image{width:100%;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.benefits-text h2{font-size:2.5rem;font-weight:800;margin-bottom:24px;letter-spacing:-0.5px}
+.benefits-text p{font-size:1.05rem;color:var(--text-light);line-height:1.9;margin-bottom:16px}
+
+/* Projects Gallery */
+.projects{padding:100px 40px;background:var(--bg-light)}
+.projects h2{font-size:2.75rem;font-weight:800;margin-bottom:60px;text-align:center;letter-spacing:-0.5px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;max-width:1400px;margin:0 auto}
+.project-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all 0.3s;border:1px solid var(--border)}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,0.15)}
+.project-image-wrapper{width:100%;height:280px;overflow:hidden;background:var(--bg-light)}
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.project-card:hover img{transform:scale(1.05)}
+.project-info{padding:28px}
+.project-info h3{font-size:1.3rem;font-weight:700;margin-bottom:12px;letter-spacing:-0.2px}
+.project-info p{color:var(--text-light);font-size:14px;line-height:1.7}
+
+/* Footer */
+footer{padding:60px 40px;border-top:1px solid var(--border);text-align:center;background:#fff}
+.footer-logo{height:60px;margin-bottom:24px}
+footer p{margin:8px 0;color:var(--text-light);font-size:14px;line-height:1.8}
+footer strong{color:var(--text);font-weight:600}
+.footer-contact{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-light);font-size:13px}
+
+@media(max-width:968px){
+  nav{padding:16px 24px}
+  nav ul{gap:20px;font-size:14px}
+  .hero h1{font-size:2.75rem}
+  .hero-subtitle{font-size:1.2rem}
+  .tsa-content,.benefits-content{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .clients-grid{grid-template-columns:repeat(2,1fr)}
+}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo-container" onclick="window.location.href='index.html'">
+    <img src="logo.png" alt="CESCAND" class="logo-img" />
+  </div>
+  <ul>
+    <li><a href="equipos.html">Equipos</a></li>
+    <li><a href="soluciones.html">Soluciones</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">Representantes Oficiales de</p>
+    <h1>Astrophysic Inc / Eastimage</h1>
+    <p>Especialistas en equipos de inspección por rayos X certificados TSA para aeropuertos, aduanas y control de seguridad en Colombia y Panamá</p>
+    <a class="btn btn-primary" href="equipos.html">Ver Equipos</a>
+    <a class="btn btn-outline" href="#proyectos">Nuestros Proyectos</a>
+  </div>
+</header>
+
+<section class="brands">
+  <h2>Representantes Autorizados</h2>
+  <p class="brands-subtitle">Distribuidor oficial de tecnología Astrophysics y Eastimage para Colombia y Panamá</p>
+  <div class="brand-logo">
+    <img src="Astrophysic.jpg" alt="Astrophysics" />
+  </div>
+</section>
+
+<section class="tsa-section">
+  <div class="tsa-content">
+    <img src="TSA.jpg" alt="TSA Cumplimiento" class="tsa-image" />
+    <div class="tsa-text">
+      <div class="tsa-badge">CERTIFICACIÓN TSA</div>
+      <h2>Cumplimiento TSA Garantizado</h2>
+      <p>Somos expertos en el mercado de carga. Estamos al día en las regulaciones de la TSA, podemos asesorar a seleccionar una abertura de túnel, e inspección de doble vista y opciones de alimentación del generador, de encontrar el sistema que mejor se adapte a sus necesidades de detección.</p>
+      <p><strong>Astrophysics tiene 18 productos calificados de la TSA en la Lista de Tecnología de Detección de Carga Aérea (ACSTL).</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <h2>Nuestros Clientes</h2>
+  <p class="clients-subtitle">Presentes en Colombia y Panamá con proyectos implementados en las principales empresas del sector</p>
+  <div class="clients-grid">
+    
+    <!-- Para agregar logos: Reemplaza "INICIALES" con el logo de la empresa -->
+    <!-- Ejemplo: <img src="logos/aerosan.png" alt="Aerosan" class="client-logo" /> -->
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">AE</div>
+      </div>
+      <span class="client-name">AEROSAN</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">AC</div>
+      </div>
+      <span class="client-name">AERCARIBE</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">AL</div>
+      </div>
+      <span class="client-name">ALSERVICIO</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">AP</div>
+      </div>
+      <span class="client-name">AIRCARGOPACK</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">AS</div>
+      </div>
+      <span class="client-name">AIRCARF SERVICES</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">BB</div>
+      </div>
+      <span class="client-name">BBC</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">CO</div>
+      </div>
+      <span class="client-name">COPA AIRLINES</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">DI</div>
+      </div>
+      <span class="client-name">DIAN</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">EM</div>
+      </div>
+      <span class="client-name">EMBASSY EEUU</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">GI</div>
+      </div>
+      <span class="client-name">GIRAG</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">GP</div>
+      </div>
+      <span class="client-name">GIRAG PANAMÁ</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">GO</div>
+      </div>
+      <span class="client-name">GOURMET</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">IN</div>
+      </div>
+      <span class="client-name">INTERRAPIDÍSIMO</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">LA</div>
+      </div>
+      <span class="client-name">LATAM CARGO</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">LG</div>
+      </div>
+      <span class="client-name">LOGISTICAGROUP</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">ME</div>
+      </div>
+      <span class="client-name">MEZIES</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">PV</div>
+      </div>
+      <span class="client-name">PURA VIDA</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">SF</div>
+      </div>
+      <span class="client-name">SINFRONTERAS</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">TB</div>
+      </div>
+      <span class="client-name">TABOSA</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">TA</div>
+      </div>
+      <span class="client-name">TAESCOL</span>
+    </div>
+    
+    <div class="client-card">
+      <div class="client-logo-wrapper">
+        <div class="client-placeholder">TR</div>
+      </div>
+      <span class="client-name">TRANEXCO</span>
+    </div>
+    
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-content">
+    <img src="Venta_de_rayos_x.jpg" alt="Ventaja de Rayos X" class="benefits-image" />
+    <div class="benefits-text">
+      <h2>La Ventaja de los Rayos X</h2>
+      <p>Los equipos de rayos X proporcionan la opción de cribado primario más a fondo con el menor coste a largo plazo. Incluso con una garantía extendida, después de 5 años, el coste de un sistema de rayos X podría ser comparable, si no significativamente menor, que el coste de la alternativa ETD y no requiere consumibles.</p>
+      <p>Con la tecnología y la calidad de la detección, de rayos X es la solución superior para la detección de carga.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="proyectos">
+  <h2>Instalaciones y Proyectos Realizados</h2>
+  <div class="projects-grid">
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="Maquina_XIS_1818DV.jpg" alt="Instalación XIS 1818DV" />
+      </div>
+      <div class="project-info">
+        <h3>Instalación XIS 1818DV - Aerosan BTA</h3>
+        <p>Ensamble e instalación completa de equipo de inspección de carga para cliente Aerosan en Bogotá</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="Scanner_RX_de_Pallets_en_MDE.jpg" alt="Scanner RX Pallets" />
+      </div>
+      <div class="project-info">
+        <h3>Scanner RX de Pallets en MDE</h3>
+        <p>Instalación de sistema de inspección de pallets para cliente Aerosan en Medellín</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="xis_1517dv_200kv.jpg" alt="Instalación XIS 1517DV" />
+      </div>
+      <div class="project-info">
+        <h3>Instalación XIS 1517DV - TAESCOL</h3>
+        <p>Ensamble e instalación de líneas de inspección para cliente TAESCOL</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="Maquina_3.jpg" alt="Líneas de Recibo" />
+      </div>
+      <div class="project-info">
+        <h3>Líneas de Recibo</h3>
+        <p>Instalación completa de múltiples líneas de inspección operativas</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="Instalaciones.jpg" alt="Instalaciones y Pruebas" />
+      </div>
+      <div class="project-info">
+        <h3>Instalaciones y Pruebas</h3>
+        <p>Proceso completo de instalación, configuración y pruebas de equipos</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <div class="project-image-wrapper">
+        <img src="Instalaciones_2.jpg" alt="Más Instalaciones" />
+      </div>
+      <div class="project-info">
+        <h3>Proyectos Múltiples</h3>
+        <p>Instalaciones realizadas en diferentes aeropuertos y centros de carga</p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<footer id="contacto">
+  <img src="logo.png" alt="CESCAND" class="footer-logo" />
+  <p><strong>CESCAND</strong> - Control y Escaneo de Seguridad</p>
+  <p>Representantes Oficiales de Astrophysics Inc / Eastimage</p>
+  <p>Bogotá D.C., Colombia · Presencia en Colombia y Panamá</p>
+  <p>contacto@cescand.com · +57 (1) 800 000 0000</p>
+  <p class="footer-contact">© 2026 CESCAND. Todos los derechos reservados.</p>
+</footer>
+</body>
+</html>
